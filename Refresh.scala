@@ -1237,13 +1237,13 @@ def chapter28bChinaAdditions(): Unit = {
 // ---- Chapter 28b: what industry pays for electricity, EU against US and China ----
 // Europe: Eurostat nrg_pc_205, excluding VAT and other recoverable taxes (the
 // price a firm bears, since it reclaims VAT), half-years averaged to a year.
-// Two bands: ID (500-1 999 MWh a year), a mid-sized plant, and IF (70 000-
+// Two bands: IC (500-1 999 MWh a year), a mid-sized plant, and IF (70 000-
 // 149 999 MWh), an energy-intensive one. United States: EIA, Electric Power
 // Annual table 2.4, average industrial retail price, total electric industry.
 // China has no published national series; China Briefing's 2024 figures are
 // drawn as one year. Currencies at the ECB's annual average reference rate.
 val IND_GEOS = Seq("EU27_2020", "SE", "FI")
-val IND_BANDS = Seq("MWH500-1999" -> "ID", "MWH70000-149999" -> "IF")
+val IND_BANDS = Seq("MWH500-1999" -> "IC", "MWH70000-149999" -> "IF")
 
 @main
 def chapter28bIndustrialPrice(): Unit = {

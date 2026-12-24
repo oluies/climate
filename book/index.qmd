@@ -33,9 +33,9 @@ edition has and this one does not. It is published with the web edition at
 +--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | 24 December 2026               | 28b          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Figure 28b.4, what industry pays for electricity"}             |
 |                                |              | Chapter 28b gains figure 28b.4: industrial electricity before VAT from 2015 to 2025, for the EU-27's mid-sized and energy-intensive      |
-|                                |              | bands, Sweden, Finland and the United States, with China's 2024 average and provincial range. An energy-intensive European plant paid    |
-|                                |              | 23% more than the American average from 2015 to 2020 and 64% more in 2025, and 52% more than China's average. The text's Eurostat        |
-|                                |              | figures are now labelled as before VAT, which is what they are; the all-taxes EU figure is 0.2206 euros per kWh, not 0.1837.             |
+|                                |              | bands, Sweden, Finland and the United States, with China's 2024 average and 2025 provincial range. An energy-intensive European plant    |
+|                                |              | paid 23% more than the American average from 2015 to 2020 and 64% more in 2025, and 52% more than China's 2024 average. The text's       |
+|                                |              | Eurostat figures are now labelled as before VAT, which is what they are; the all-taxes EU figure is 0.2206 euros per kWh, not 0.1837.    |
 |                                |              | New figure: fig-industrial-price.svg.                                                                                                    |
 |                                |              | :::                                                                                                                                      |
 +--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
