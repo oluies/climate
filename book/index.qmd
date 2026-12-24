@@ -24,6 +24,14 @@ edition has and this one does not. It is published with the web edition at
 +--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | Date                           | Chapter      | What changed                                                                                                                             |
 +================================+==============+==========================================================================================================================================+
+| 24 December 2026               | 28b          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Figure 28b.4, what industry pays for electricity"}             |
+|                                |              | Chapter 28b gains figure 28b.4: industrial electricity before VAT from 2015 to 2025, for the EU-27's mid-sized and energy-intensive      |
+|                                |              | bands, Sweden, Finland and the United States, with China's 2024 average and provincial range. An energy-intensive European plant paid    |
+|                                |              | 23% more than the American average from 2015 to 2020 and 64% more in 2025, and 52% more than China's average. The text's Eurostat        |
+|                                |              | figures are now labelled as before VAT, which is what they are; the all-taxes EU figure is 0.2206 euros per kWh, not 0.1837.             |
+|                                |              | New figure: fig-industrial-price.svg.                                                                                                    |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | 24 December 2026               | 11a          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Data centres: the range of estimates, and one answer each"}    |
 |                                |              | Chapter 11a takes in Hannah Ritchie's Our World in Data review of July 2026. The IEA's 2030 forecast becomes 945 TWh, 465 of it for AI,  |
 |                                |              | and AI-focused centres took 155 TWh in 2025, 0.5% of world electricity. A new paragraph sets the IEA's 485 TWh for 2025 beside the       |
