@@ -24,6 +24,15 @@ edition has and this one does not. It is published with the web edition at
 +--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | Date                           | Chapter      | What changed                                                                                                                             |
 +================================+==============+==========================================================================================================================================+
+| 24 December 2026               | 11a          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Data centres: the range of estimates, and one answer each"}    |
+|                                |              | Chapter 11a takes in Hannah Ritchie's Our World in Data review of July 2026. The IEA's 2030 forecast becomes 945 TWh, 465 of it for AI,  |
+|                                |              | and AI-focused centres took 155 TWh in 2025, 0.5% of world electricity. A new paragraph sets the IEA's 485 TWh for 2025 beside the       |
+|                                |              | Energy Institute's 790, 60% higher, two-thirds of the gap being cryptocurrency mining, so the world share is a range from 1.5 to 2.5%.   |
+|                                |              | The per-answer section gains Epoch AI's 0.3 Wh for a typical query and 40 Wh for a very long one, and the IEA's 1.1 Wh for an agent      |
+|                                |              | request and 50 Wh for one that reasons, which meets Witt's term-paper estimate. A kilowatt-hour a day is twenty of the heaviest          |
+|                                |              | requests.                                                                                                                                |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | 24 December 2026               | 28b          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Chapter 28b, and electricity per person in China and the EU"}  |
 |                                |              | New draft chapter 28b, The argument Europe is having, and the one it needs. It argues that the fight over nuclear against wind assumes   |
 |                                |              | flat demand, which Europe has had since 2008: Ember puts EU demand at 2 972 TWh then and 2 775 TWh in 2025. It then sets out how China   |

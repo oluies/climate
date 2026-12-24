@@ -2891,8 +2891,10 @@ def chapter11aWorldShare(): Unit = {
   val (ej24, ej25) = (tes.map(_(1).toDouble).sum, tes.map(_(2).toDouble).sum)
   val TWH_PER_EJ = 1e18 / 3.6e15
   val (tes24, tes25) = (ej24 * TWH_PER_EJ, ej25 * TWH_PER_EJ)
-  // IEA, Energy and AI (2025): 415 TWh in 2024, about 950 TWh in 2030.
-  val (dc24, dc30) = (415.0, 950.0)
+  // IEA, Energy and AI (2025): 415 TWh in 2024. The 2030 base case is the
+  // IEA's 2026 update, Key Questions on Energy and AI: 945 TWh (465 AI-focused,
+  // 480 other), down from the 2025 report's "about 950".
+  val (dc24, dc30) = (415.0, 945.0)
   val energyNow = dc24 / tes24 * 100; val energyThen = dc30 / tes25 * 100
 
   // (label, group, year now, share now, year then, low then, high then) in %.
