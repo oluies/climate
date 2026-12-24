@@ -1155,6 +1155,164 @@ def chapter28aFiBoilers(): Unit = {
           "data-refresh/fi-se-boiler-tax.csv without-hot-air/Images/fig-fi-eboilers.svg")
 }
 
+// ---- Chapter 28b: electricity per person, China against the EU ----
+// Ember's demand per capita (generation plus net imports, so grid losses are
+// in), through Our World in Data. The grapher slug now redirects to the
+// electricity-mix explorer; requests follows the redirect.
+val PERCAPITA_ENTITIES = Seq("China", "European Union (27)", "World")
+
+@main
+def chapter28bPerCapita(): Unit = {
+  java.util.Locale.setDefault(java.util.Locale.US)
+  val dir = os.pwd / "data-refresh"
+  val src = fetch("per-capita-electricity-demand", "owid-electricity-demand-percapita.csv")
+  withConn { conn =>
+    val names = PERCAPITA_ENTITIES.map(e => s"'${e.replace("'", "''")}'").mkString(", ")
+    val rs = conn.createStatement().executeQuery(
+      s"""SELECT "Entity" e, "Year" y, "Total electricity" kwh
+          FROM read_csv_auto('${src.toString.replace("'", "''")}')
+          WHERE "Entity" IN ($names) AND "Year" >= 2000 ORDER BY e, y""")
+    val rows = ArrayBuffer.empty[(String, Int, Double)]
+    while (rs.next()) rows += ((rs.getString("e"), rs.getInt("y"), rs.getDouble("kwh") / 365.0))
+    for (e <- PERCAPITA_ENTITIES)
+      require(rows.count(_._1 == e) >= 25, s"chapter28bPerCapita: too few years for $e")
+    val out = new StringBuilder; out ++= "entity,year,kwhd\n"
+    for ((e, y, v) <- rows) out ++= f"$e,$y,$v%.2f\n"
+    os.write.over(dir / "percapita-cn-eu.csv", out.toString)
+    println("wrote data-refresh/percapita-cn-eu.csv")
+    val cn = rows.filter(_._1 == "China").map(r => r._2 -> r._3).toMap
+    val eu = rows.filter(_._1 == "European Union (27)").map(r => r._2 -> r._3).toMap
+    val cross = cn.keys.toSeq.sorted.find(y => eu.get(y).exists(cn(y) > _))
+    val last = cn.keys.max
+    println(f"  $last: China ${cn(last)}%.1f kWh/d, EU ${eu(last)}%.1f kWh/d; China first above the EU in ${cross.getOrElse("-")}")
+    println("render:")
+    println("  uv run figures/percapita_cn_eu.py data-refresh/percapita-cn-eu.csv without-hot-air/Images/fig-percapita-cn-eu.svg")
+  }
+}
+
+// ---- Chapter 28b: what China adds each year, by source ----
+// Ember's yearly electricity data carries installed capacity by source. A
+// year's addition here is the change in that capacity from the year before,
+// so it is net of retirements: coal closures are already subtracted. The
+// 16 MB file is cached in api-cache, which is not committed.
+val CN_ADD_GROUPS = Seq(
+  "Solar" -> Seq("Solar"), "Wind" -> Seq("Wind"), "Hydro" -> Seq("Hydro"),
+  "Nuclear" -> Seq("Nuclear"), "Bioenergy" -> Seq("Bioenergy"),
+  "Coal" -> Seq("Coal"), "Gas and other fossil" -> Seq("Gas", "Other fossil"))
+
+@main
+def chapter28bChinaAdditions(): Unit = {
+  java.util.Locale.setDefault(java.util.Locale.US)
+  val dir = os.pwd / "data-refresh"; val cache = dir / "api-cache"; os.makeDir.all(cache)
+  val f = cache / "ember-yearly-global.csv"
+  if (!os.exists(f)) os.write.over(f, requests.get(
+    "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv",
+    readTimeout = 180000, connectTimeout = 30000).bytes)
+  withConn { conn =>
+    val rs = conn.createStatement().executeQuery(
+      s"""SELECT "Electricity source" s, "Year" y, "Capacity (GW)" gw
+          FROM read_csv_auto('${f.toString.replace("'", "''")}')
+          WHERE "Area" = 'China' AND "Capacity (GW)" IS NOT NULL AND "Year" >= 2014""")
+    val cap = scala.collection.mutable.Map.empty[(String, Int), Double]
+    while (rs.next()) cap((rs.getString("s"), rs.getInt("y"))) = rs.getDouble("gw")
+    val last = cap.keys.collect { case ("Solar", y) => y }.max
+    val out = new StringBuilder; out ++= "year,group,gw\n"
+    for (y <- 2015 to last; (g, srcs) <- CN_ADD_GROUPS) {
+      val add = srcs.map { s =>
+        require(cap.contains((s, y)) && cap.contains((s, y - 1)), s"chapter28bChinaAdditions: no $s capacity for ${y - 1}-$y")
+        cap((s, y)) - cap((s, y - 1)) }.sum
+      out ++= f"$y,$g,$add%.1f\n"
+    }
+    os.write.over(dir / "cn-additions.csv", out.toString)
+    println("wrote data-refresh/cn-additions.csv")
+    for (y <- Seq(2015, 2020, last)) {
+      val row = CN_ADD_GROUPS.map { case (g, srcs) => g -> srcs.map(s => cap((s, y)) - cap((s, y - 1))).sum }
+      println(f"  $y: " + row.map { case (g, v) => f"$g $v%.0f" }.mkString(", ") + f"; total ${row.map(_._2).sum}%.0f GW")
+    }
+    println("render:")
+    println("  uv run figures/cn_additions.py data-refresh/cn-additions.csv without-hot-air/Images/fig-cn-additions.svg")
+  }
+}
+
+// ---- Chapter 28b: what industry pays for electricity, EU against US and China ----
+// Europe: Eurostat nrg_pc_205, excluding VAT and other recoverable taxes (the
+// price a firm bears, since it reclaims VAT), half-years averaged to a year.
+// Two bands: IC (500-1 999 MWh a year), a mid-sized plant, and IF (70 000-
+// 149 999 MWh), an energy-intensive one. United States: EIA, Electric Power
+// Annual table 2.4, average industrial retail price, total electric industry.
+// China has no published national series; China Briefing's 2024 figures are
+// drawn as one year. Currencies at the ECB's annual average reference rate.
+val IND_GEOS = Seq("EU27_2020", "SE", "FI")
+val IND_BANDS = Seq("MWH500-1999" -> "IC", "MWH70000-149999" -> "IF")
+
+@main
+def chapter28bIndustrialPrice(): Unit = {
+  java.util.Locale.setDefault(java.util.Locale.US)
+  val dir = os.pwd / "data-refresh"; val cache = dir / "api-cache"; os.makeDir.all(cache)
+  val base = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205"
+  val geos = IND_GEOS.map(g => s"&geo=$g").mkString
+  val fx = ecbRates(dir)   // the same cached zip afrrPrices uses
+  def fxYear(cur: String, y: Int): Double = {
+    val v = fx.collect { case (d, m) if d.startsWith(s"$y-") && m.contains(cur) => m(cur) }
+    require(v.size > 200, s"chapter28bIndustrialPrice: ECB $cur for $y has ${v.size} days")
+    v.sum / v.size
+  }
+  val out = new StringBuilder; out ++= "series,year,eur_mwh,low,high\n"
+
+  for ((cons, band) <- IND_BANDS) {
+    val f = cache / s"eurostat-nrg_pc_205-$band.json"
+    if (!os.exists(f)) os.write.over(f, requests.get(
+      s"$base?format=JSON&lang=EN&sinceTimePeriod=2015-S1&currency=EUR&unit=KWH&tax=X_VAT&nrg_cons=$cons$geos",
+      readTimeout = 90000).text())
+    val js = ujson.read(os.read(f))
+    val gIdx = js("dimension")("geo")("category")("index").obj.map { case (k, v) => k -> v.num.toInt }
+    val tIdx = js("dimension")("time")("category")("index").obj.map { case (k, v) => k -> v.num.toInt }
+    val nt = tIdx.size
+    for (g <- IND_GEOS) {
+      val byYear = tIdx.toSeq.flatMap { case (p, ti) =>
+        js("value").obj.get((gIdx(g) * nt + ti).toString).map(v => p.take(4).toInt -> v.num) }
+        .groupMap(_._1)(_._2)
+      // A year counts only once both half-years are published.
+      for ((y, vs) <- byYear.toSeq.sortBy(_._1) if vs.size == 2)
+        out ++= f"$g-$band,$y,${vs.sum / 2 * 1000}%.1f,,\n"
+    }
+  }
+
+  val eia = cache / "eia-epa_02_04.xlsx"
+  if (!os.exists(eia)) os.write.over(eia,
+    // EIA answers 403 to the requests library's own User-Agent; a generic one passes.
+    requests.get("https://www.eia.gov/electricity/annual/xls/epa_02_04.xlsx", readTimeout = 60000,
+      headers = Map("User-Agent" -> "Mozilla/5.0 (data-refresh script)")).bytes)
+  withConn { conn =>
+    // The first block, "Total Electric Industry", runs from the row after its
+    // label to the next label; column D is industrial, in cents per kWh.
+    val g = xlsxGrid(conn, eia, "epa_02_04", "A1:F80")
+    val start = g.indexWhere(r => r.headOption.exists(v => v != null && v.trim == "Total Electric Industry"))
+    require(start >= 0, "chapter28bIndustrialPrice: no Total Electric Industry block in EIA table 2.4")
+    val rows = g.drop(start + 1).takeWhile(r => r.headOption.exists(v => v != null && v.trim.toDoubleOption.isDefined))
+    require(rows.size >= 10, s"chapter28bIndustrialPrice: EIA block has ${rows.size} years")
+    for (r <- rows) {
+      val y = r(0).trim.toDouble.toInt
+      val usd = r(3).trim.toDouble * 10           // cents per kWh to dollars per MWh
+      out ++= f"US,$y,${usd / fxYear("USD", y)}%.1f,,\n"
+    }
+  }
+
+  // China Briefing, "China's Industrial Power Rates 2025", 19 May 2025: average
+  // about 0.088 USD/kWh in 2024; single-part provincial tariffs 0.446 (Xinjiang,
+  // 35 kV) to 0.869 (Hainan, under 1 kV) yuan per kWh in May 2025.
+  val (cnAvgUsd, cnLow, cnHigh) = (88.0, 446.0, 869.0)
+  out ++= f"CN,2024,${cnAvgUsd / fxYear("USD", 2024)}%.1f,${cnLow / fxYear("CNY", 2025)}%.1f,${cnHigh / fxYear("CNY", 2025)}%.1f\n"
+
+  os.write.over(dir / "industrial-price.csv", out.toString)
+  println("wrote data-refresh/industrial-price.csv")
+  val last = out.toString.linesIterator.drop(1).map(_.split(",", -1)).toSeq
+  for (s <- last.map(_(0)).distinct; r = last.filter(_(0) == s).last)
+    println(f"  ${s}%-16s ${r(1)}  ${r(2)}%7s EUR/MWh" + (if (r(3).nonEmpty) s"  (range ${r(3)} to ${r(4)})" else ""))
+  println("render:")
+  println("  uv run figures/industrial_price.py data-refresh/industrial-price.csv without-hot-air/Images/fig-industrial-price.svg")
+}
+
 @main
 def afrrPrices(): Unit = {
   java.util.Locale.setDefault(java.util.Locale.US)
@@ -2856,8 +3014,10 @@ def chapter11aWorldShare(): Unit = {
   val (ej24, ej25) = (tes.map(_(1).toDouble).sum, tes.map(_(2).toDouble).sum)
   val TWH_PER_EJ = 1e18 / 3.6e15
   val (tes24, tes25) = (ej24 * TWH_PER_EJ, ej25 * TWH_PER_EJ)
-  // IEA, Energy and AI (2025): 415 TWh in 2024, about 950 TWh in 2030.
-  val (dc24, dc30) = (415.0, 950.0)
+  // IEA, Energy and AI (2025): 415 TWh in 2024. The 2030 base case is the
+  // IEA's 2026 update, Key Questions on Energy and AI: 945 TWh (465 AI-focused,
+  // 480 other), down from the 2025 report's "about 950".
+  val (dc24, dc30) = (415.0, 945.0)
   val energyNow = dc24 / tes24 * 100; val energyThen = dc30 / tes25 * 100
 
   // (label, group, year now, share now, year then, low then, high then) in %.
