@@ -1155,6 +1155,41 @@ def chapter28aFiBoilers(): Unit = {
           "data-refresh/fi-se-boiler-tax.csv without-hot-air/Images/fig-fi-eboilers.svg")
 }
 
+// ---- Chapter 28b: electricity per person, China against the EU ----
+// Ember's demand per capita (generation plus net imports, so grid losses are
+// in), through Our World in Data. The grapher slug now redirects to the
+// electricity-mix explorer; requests follows the redirect.
+val PERCAPITA_ENTITIES = Seq("China", "European Union (27)", "World")
+
+@main
+def chapter28bPerCapita(): Unit = {
+  java.util.Locale.setDefault(java.util.Locale.US)
+  val dir = os.pwd / "data-refresh"
+  val src = fetch("per-capita-electricity-demand", "owid-electricity-demand-percapita.csv")
+  withConn { conn =>
+    val names = PERCAPITA_ENTITIES.map(e => s"'${e.replace("'", "''")}'").mkString(", ")
+    val rs = conn.createStatement().executeQuery(
+      s"""SELECT "Entity" e, "Year" y, "Total electricity" kwh
+          FROM read_csv_auto('${src.toString.replace("'", "''")}')
+          WHERE "Entity" IN ($names) AND "Year" >= 2000 ORDER BY e, y""")
+    val rows = ArrayBuffer.empty[(String, Int, Double)]
+    while (rs.next()) rows += ((rs.getString("e"), rs.getInt("y"), rs.getDouble("kwh") / 365.0))
+    for (e <- PERCAPITA_ENTITIES)
+      require(rows.count(_._1 == e) >= 25, s"chapter28bPerCapita: too few years for $e")
+    val out = new StringBuilder; out ++= "entity,year,kwhd\n"
+    for ((e, y, v) <- rows) out ++= f"$e,$y,$v%.2f\n"
+    os.write.over(dir / "percapita-cn-eu.csv", out.toString)
+    println("wrote data-refresh/percapita-cn-eu.csv")
+    val cn = rows.filter(_._1 == "China").map(r => r._2 -> r._3).toMap
+    val eu = rows.filter(_._1 == "European Union (27)").map(r => r._2 -> r._3).toMap
+    val cross = cn.keys.toSeq.sorted.find(y => eu.get(y).exists(cn(y) > _))
+    val last = cn.keys.max
+    println(f"  $last: China ${cn(last)}%.1f kWh/d, EU ${eu(last)}%.1f kWh/d; China first above the EU in ${cross.getOrElse("-")}")
+    println("render:")
+    println("  uv run figures/percapita_cn_eu.py data-refresh/percapita-cn-eu.csv without-hot-air/Images/fig-percapita-cn-eu.svg")
+  }
+}
+
 @main
 def afrrPrices(): Unit = {
   java.util.Locale.setDefault(java.util.Locale.US)

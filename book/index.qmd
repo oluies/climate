@@ -24,6 +24,16 @@ edition has and this one does not. It is published with the web edition at
 +--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | Date                           | Chapter      | What changed                                                                                                                             |
 +================================+==============+==========================================================================================================================================+
+| 24 December 2026               | 28b          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Chapter 28b, and electricity per person in China and the EU"}  |
+|                                |              | New draft chapter 28b, The argument Europe is having, and the one it needs. It argues that the fight over nuclear against wind assumes   |
+|                                |              | flat demand, which Europe has had since 2008: Ember puts EU demand at 2 972 TWh then and 2 775 TWh in 2025. It then sets out how China   |
+|                                |              | builds every source at once, with 315 GW of solar and 119 GW of wind in 2025, capacity payments for coal, Document 136's mechanism price |
+|                                |              | for new wind and solar, and 370 GW of State Grid ultra-high-voltage links. It corrects a common story: China's cost of capital is not    |
+|                                |              | lower than Europe's, but its revenues are surer. Figure 28b.1 shows China passing the EU in electricity per person in 2023; by 2025 it   |
+|                                |              | is 20.4 kWh/d against 16.9.                                                                                                              |
+|                                |              | New figure: fig-percapita-cn-eu.svg.                                                                                                     |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | 30 September 2026              | 28a          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="What a megawatt of reserve costs, across Europe"}              |
 |                                |              | Chapter 28a gains the European price comparison the section was missing. Over the four weeks from 1 to 28 September 2026 a megawatt of   |
 |                                |              | upward aFRR capacity cost 1.01 euros an hour in Finland and 124 in Poland, a factor of 123 for a product the same European regulation    |
@@ -519,6 +529,7 @@ Each of these says so at the top, and none of them is MacKay's writing.
 |---|---|---|
 | [**11a** *The machines behind the screen*](chapters/chap11a.md) | Data centres, from MacKay's 0.4 kWh/d footnote about servers to a load that outbids industry and housing for a grid connection. | 3 August 2026 |
 | [**28a** *The value of renewable energy as it scales*](chapters/chap-value-of-renewables.md) | What happens to the economic value of renewable electricity as it grows to the scale the balance sheet calls for. | 30 July 2026 |
+| [**28b** *The argument Europe is having, and the one it needs*](chapters/chap-narratives.md) | Draft. Why the fight over nuclear against wind assumes flat demand, and what China's build-everything approach does instead. | 24 December 2026 |
 | [**L** *The world in 2025*](chapters/chapL.md) | MacKay's stock-taking redone for the most recent complete year. | 1 August 2026 |
 | [**M** *Energy return on investment*](chapters/chapM.md) | The question chapter 3 asks and then declines to answer properly. | 2 August 2026 |
 | [**N** *Peak oil, peak gas, peak uranium*](chapters/chapN.md) | Chapter 23's Jevons calculation carried forward to the fuels it now matters for. | 2 August 2026 |
