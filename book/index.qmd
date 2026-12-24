@@ -24,6 +24,13 @@ edition has and this one does not. It is published with the web edition at
 +--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | Date                           | Chapter      | What changed                                                                                                                             |
 +================================+==============+==========================================================================================================================================+
+| 24 December 2026               | 28b          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Figure 28b.3, what China adds each year"}                      |
+|                                |              | Chapter 28b gains figure 28b.3: China's net additions of generating capacity by source, 2015 to 2025, from Ember. The total was 110 to   |
+|                                |              | 180 GW a year until 2022, then 353, 412 and 533 GW. In 2025 that was 315 GW of solar, 119 of wind, 70 of coal and 22 of gas and other    |
+|                                |              | fossil; coal's 70 GW net is the most of any year in the decade.                                                                          |
+|                                |              | New figure: fig-cn-additions.svg.                                                                                                        |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | 24 December 2026               | 28b          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Figure 28b.4, what industry pays for electricity"}             |
 |                                |              | Chapter 28b gains figure 28b.4: industrial electricity before VAT from 2015 to 2025, for the EU-27's mid-sized and energy-intensive      |
 |                                |              | bands, Sweden, Finland and the United States, with China's 2024 average and provincial range. An energy-intensive European plant paid    |
@@ -35,10 +42,10 @@ edition has and this one does not. It is published with the web edition at
 | 24 December 2026               | 11a          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Data centres: the range of estimates, and one answer each"}    |
 |                                |              | Chapter 11a takes in Hannah Ritchie's Our World in Data review of July 2026. The IEA's 2030 forecast becomes 945 TWh, 465 of it for AI,  |
 |                                |              | and AI-focused centres took 155 TWh in 2025, 0.5% of world electricity. A new paragraph sets the IEA's 485 TWh for 2025 beside the       |
-|                                |              | Energy Institute's 790, 60% higher, two-thirds of the gap being cryptocurrency mining, so the world share is a range from 1.5 to 2.5%.   |
-|                                |              | The per-answer section gains Epoch AI's 0.3 Wh for a typical query and 40 Wh for a very long one, and the IEA's 1.1 Wh for an agent      |
-|                                |              | request and 50 Wh for one that reasons, which meets Witt's term-paper estimate. A kilowatt-hour a day is twenty of the heaviest          |
-|                                |              | requests.                                                                                                                                |
+|                                |              | Energy Institute's 790, 60% higher, with cryptocurrency mining between half and two-thirds of the gap, so the world share is a range     |
+|                                |              | from 1.5 to 2.5%. The per-answer section gains Epoch AI's 0.3 Wh for a typical query and 40 Wh for a very long one, and the IEA's 1.1 Wh |
+|                                |              | for an agent request and 50 Wh for one that reasons, which meets Witt's term-paper estimate. A kilowatt-hour a day is twenty of the      |
+|                                |              | heaviest requests.                                                                                                                       |
 |                                |              | :::                                                                                                                                      |
 +--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | 24 December 2026               | 28b          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Chapter 28b, and electricity per person in China and the EU"}  |

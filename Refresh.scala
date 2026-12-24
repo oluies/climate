@@ -1190,6 +1190,50 @@ def chapter28bPerCapita(): Unit = {
   }
 }
 
+// ---- Chapter 28b: what China adds each year, by source ----
+// Ember's yearly electricity data carries installed capacity by source. A
+// year's addition here is the change in that capacity from the year before,
+// so it is net of retirements: coal closures are already subtracted. The
+// 16 MB file is cached in api-cache, which is not committed.
+val CN_ADD_GROUPS = Seq(
+  "Solar" -> Seq("Solar"), "Wind" -> Seq("Wind"), "Hydro" -> Seq("Hydro"),
+  "Nuclear" -> Seq("Nuclear"), "Bioenergy" -> Seq("Bioenergy"),
+  "Coal" -> Seq("Coal"), "Gas and other fossil" -> Seq("Gas", "Other fossil"))
+
+@main
+def chapter28bChinaAdditions(): Unit = {
+  java.util.Locale.setDefault(java.util.Locale.US)
+  val dir = os.pwd / "data-refresh"; val cache = dir / "api-cache"; os.makeDir.all(cache)
+  val f = cache / "ember-yearly-global.csv"
+  if (!os.exists(f)) os.write.over(f, requests.get(
+    "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv",
+    readTimeout = 180000, connectTimeout = 30000).bytes)
+  withConn { conn =>
+    val rs = conn.createStatement().executeQuery(
+      s"""SELECT "Electricity source" s, "Year" y, "Capacity (GW)" gw
+          FROM read_csv_auto('${f.toString.replace("'", "''")}')
+          WHERE "Area" = 'China' AND "Capacity (GW)" IS NOT NULL AND "Year" >= 2014""")
+    val cap = scala.collection.mutable.Map.empty[(String, Int), Double]
+    while (rs.next()) cap((rs.getString("s"), rs.getInt("y"))) = rs.getDouble("gw")
+    val last = cap.keys.collect { case ("Solar", y) => y }.max
+    val out = new StringBuilder; out ++= "year,group,gw\n"
+    for (y <- 2015 to last; (g, srcs) <- CN_ADD_GROUPS) {
+      val add = srcs.map { s =>
+        require(cap.contains((s, y)) && cap.contains((s, y - 1)), s"chapter28bChinaAdditions: no $s capacity for ${y - 1}-$y")
+        cap((s, y)) - cap((s, y - 1)) }.sum
+      out ++= f"$y,$g,$add%.1f\n"
+    }
+    os.write.over(dir / "cn-additions.csv", out.toString)
+    println("wrote data-refresh/cn-additions.csv")
+    for (y <- Seq(2015, 2020, last)) {
+      val row = CN_ADD_GROUPS.map { case (g, srcs) => g -> srcs.map(s => cap((s, y)) - cap((s, y - 1))).sum }
+      println(f"  $y: " + row.map { case (g, v) => f"$g $v%.0f" }.mkString(", ") + f"; total ${row.map(_._2).sum}%.0f GW")
+    }
+    println("render:")
+    println("  uv run figures/cn_additions.py data-refresh/cn-additions.csv without-hot-air/Images/fig-cn-additions.svg")
+  }
+}
+
 // ---- Chapter 28b: what industry pays for electricity, EU against US and China ----
 // Europe: Eurostat nrg_pc_205, excluding VAT and other recoverable taxes (the
 // price a firm bears, since it reclaims VAT), half-years averaged to a year.
@@ -1207,7 +1251,7 @@ def chapter28bIndustrialPrice(): Unit = {
   val dir = os.pwd / "data-refresh"; val cache = dir / "api-cache"; os.makeDir.all(cache)
   val base = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205"
   val geos = IND_GEOS.map(g => s"&geo=$g").mkString
-  val fx = ecbRates(cache)
+  val fx = ecbRates(dir)   // the same cached zip afrrPrices uses
   def fxYear(cur: String, y: Int): Double = {
     val v = fx.collect { case (d, m) if d.startsWith(s"$y-") && m.contains(cur) => m(cur) }
     require(v.size > 200, s"chapter28bIndustrialPrice: ECB $cur for $y has ${v.size} days")
@@ -1228,8 +1272,8 @@ def chapter28bIndustrialPrice(): Unit = {
       val byYear = tIdx.toSeq.flatMap { case (p, ti) =>
         js("value").obj.get((gIdx(g) * nt + ti).toString).map(v => p.take(4).toInt -> v.num) }
         .groupMap(_._1)(_._2)
-      // A year counts only with both half-years; 2026 has one so far.
-      for ((y, vs) <- byYear.toSeq.sortBy(_._1) if vs.size == 2 && y <= 2025)
+      // A year counts only once both half-years are published.
+      for ((y, vs) <- byYear.toSeq.sortBy(_._1) if vs.size == 2)
         out ++= f"$g-$band,$y,${vs.sum / 2 * 1000}%.1f,,\n"
     }
   }
