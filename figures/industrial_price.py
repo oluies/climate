@@ -28,7 +28,7 @@ for key, c in (("SE-IC", SE), ("FI-IC", FI)):
     v = s[key].eur_mwh
     ax.plot(v.index, v.values, color=c, lw=1.3, zorder=2)
 
-# China: one year, the national average as a dot and the provincial range as a bar.
+# China: one point, the 2024 national average as a dot and the May 2025 provincial range as a bar.
 ax.vlines(cn_year, cn.low, cn.high, color=CN, lw=6, alpha=0.35, zorder=2)
 ax.scatter([cn_year], [cn.eur_mwh], color=CN, s=46, zorder=4)
 ax.text(cn_year - 0.25, cn.low - 3, f"China: {cn_year} average {cn.eur_mwh:.0f},\n2025 provinces {cn.low:.0f} to {cn.high:.0f}",

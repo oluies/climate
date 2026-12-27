@@ -26,14 +26,14 @@ edition has and this one does not. It is published with the web edition at
 +================================+==============+==========================================================================================================================================+
 | 27 December 2026               | 28a, L       | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="The glut, and China's 2027 capacity controls"}                 |
 |                                |              | Chapter 28a gains a caution on its cost figures: module prices fell from about 28 US cents a watt in January 2022 to below 10 from May   |
-|                                |              | 2024, below the cost of making them, and solar and battery manufacturers' funds lost 51% and 36% of their price from January 2022 to     |
-|                                |              | December 2026 while the S&P 500 gained 55%. Battery packs rose 5% in 2026, to 117 dollars a kWh. Chapter L adds the industry ministry's  |
+|                                |              | 2024, below the cost of making them, and solar and battery funds lost 51% and 36% of their price from January 2022 to December 2026      |
+|                                |              | while the S&P 500 gained 55%. Battery packs rose 5% in real terms in 2026, to 117 dollars a kWh. Chapter L adds the industry ministry's  |
 |                                |              | December 2026 plan to regulate solar and battery capacity in 2027, with no targets yet, and the steps before it: the September pause on  |
 |                                |              | new battery factories and the polysilicon energy standard from 1 January 2027.                                                           |
 |                                |              | :::                                                                                                                                      |
 +--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
-| 27 December 2026               | 28b          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Figure 28b.2, EU demand against a doubling"}                   |
-|                                |              | Chapter 28b gains figure 28b.2: EU-27 electricity demand from 1990 to 2025, from Ember, with flat, doubled and tripled paths to 2050. A  |
+| 27 December 2026               | 28b          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Figure 28b.1, EU demand against a doubling"}                   |
+|                                |              | Chapter 28b gains figure 28b.1: EU-27 electricity demand from 1990 to 2025, from Ember, with flat, doubled and tripled paths to 2050. A  |
 |                                |              | doubling by 2050 needs 2.8% growth every year; since 1990 EU demand has grown that fast in four years out of thirty-five, two of them    |
 |                                |              | rebounds from a recession. The list of proposed figures is gone, since all four are now drawn.                                           |
 |                                |              | New figure: fig-eu-doubling.svg.                                                                                                         |
@@ -68,7 +68,7 @@ edition has and this one does not. It is published with the web edition at
 |                                |              | flat demand, which Europe has had since 2008: Ember puts EU demand at 2 972 TWh then and 2 775 TWh in 2025. It then sets out how China   |
 |                                |              | builds every source at once, with 315 GW of solar and 119 GW of wind in 2025, capacity payments for coal, Document 136's mechanism price |
 |                                |              | for new wind and solar, and 370 GW of State Grid ultra-high-voltage links. It corrects a common story: China's cost of capital is not    |
-|                                |              | lower than Europe's, but its revenues are surer. Figure 28b.1 shows China passing the EU in electricity per person in 2023; by 2025 it   |
+|                                |              | lower than Europe's, but its revenues are surer. Figure 28b.2 shows China passing the EU in electricity per person in 2023; by 2025 it   |
 |                                |              | is 20.4 kWh/d against 16.9.                                                                                                              |
 |                                |              | New figure: fig-percapita-cn-eu.svg.                                                                                                     |
 |                                |              | :::                                                                                                                                      |
