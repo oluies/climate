@@ -11,7 +11,7 @@ new in their entirety. The table below is the authoritative list of them.
 
 ## Latest changes
 
-Last updated **30 September 2026**. The complete history is in the
+Last updated **27 December 2026**. The complete history is in the
 [repository](https://github.com/oluies/climate/commits/main).
 
 :::: {.content-visible when-format="epub,pdf"}
@@ -24,6 +24,14 @@ edition has and this one does not. It is published with the web edition at
 +--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | Date                           | Chapter      | What changed                                                                                                                             |
 +================================+==============+==========================================================================================================================================+
+| 27 December 2026               | 28a, L       | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="The glut, and China's 2027 capacity controls"}                 |
+|                                |              | Chapter 28a gains a caution on its cost figures: module prices fell from about 28 US cents a watt in January 2022 to below 10 from May   |
+|                                |              | 2024, below the cost of making them, and solar and battery manufacturers' funds lost 51% and 36% of their price from January 2022 to     |
+|                                |              | December 2026 while the S&P 500 gained 55%. Battery packs rose 5% in 2026, to 117 dollars a kWh. Chapter L adds the industry ministry's  |
+|                                |              | December 2026 plan to regulate solar and battery capacity in 2027, with no targets yet, and the steps before it: the September pause on  |
+|                                |              | new battery factories and the polysilicon energy standard from 1 January 2027.                                                           |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | 27 December 2026               | 28b          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Figure 28b.2, EU demand against a doubling"}                   |
 |                                |              | Chapter 28b gains figure 28b.2: EU-27 electricity demand from 1990 to 2025, from Ember, with flat, doubled and tripled paths to 2050. A  |
 |                                |              | doubling by 2050 needs 2.8% growth every year; since 1990 EU demand has grown that fast in four years out of thirty-five, two of them    |
