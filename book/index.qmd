@@ -11,7 +11,7 @@ new in their entirety. The table below is the authoritative list of them.
 
 ## Latest changes
 
-Last updated **30 September 2026**. The complete history is in the
+Last updated **27 December 2026**. The complete history is in the
 [repository](https://github.com/oluies/climate/commits/main).
 
 :::: {.content-visible when-format="epub,pdf"}
@@ -24,6 +24,114 @@ edition has and this one does not. It is published with the web edition at
 +--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | Date                           | Chapter      | What changed                                                                                                                             |
 +================================+==============+==========================================================================================================================================+
+| 27 December 2026               | 28a, L       | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="The glut, and China's 2027 capacity controls"}                 |
+|                                |              | Chapter 28a gains a caution on its cost figures: module prices fell from about 28 US cents a watt in January 2022 to below 10 from May   |
+|                                |              | 2024, below the cost of making them, and solar and battery funds lost 51% and 36% of their price from January 2022 to December 2026      |
+|                                |              | while the S&P 500 gained 55%. Battery packs rose 5% in real terms in 2026, to 117 dollars a kWh. Chapter L adds the industry ministry's  |
+|                                |              | December 2026 plan to regulate solar and battery capacity in 2027, with no targets yet, and the steps before it: the September pause on  |
+|                                |              | new battery factories and the polysilicon energy standard from 1 January 2027.                                                           |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| 27 December 2026               | 28b          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Figure 28b.1, EU demand against a doubling"}                   |
+|                                |              | Chapter 28b gains figure 28b.1: EU-27 electricity demand from 1990 to 2025, from Ember, with flat, doubled and tripled paths to 2050. A  |
+|                                |              | doubling by 2050 needs 2.8% growth every year; since 1990 EU demand has grown that fast in four years out of thirty-five, two of them    |
+|                                |              | rebounds from a recession. The list of proposed figures is gone, since all four are now drawn.                                           |
+|                                |              | New figure: fig-eu-doubling.svg.                                                                                                         |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| 24 December 2026               | 28b          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Figure 28b.3, what China adds each year"}                      |
+|                                |              | Chapter 28b gains figure 28b.3: China's net additions of generating capacity by source, 2015 to 2025, from Ember. The total was 110 to   |
+|                                |              | 180 GW a year until 2022, then 353, 412 and 533 GW. In 2025 that was 315 GW of solar, 119 of wind, 70 of coal and 22 of gas and other    |
+|                                |              | fossil; coal's 70 GW net is the most of any year in the decade.                                                                          |
+|                                |              | New figure: fig-cn-additions.svg.                                                                                                        |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| 24 December 2026               | 28b          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Figure 28b.4, what industry pays for electricity"}             |
+|                                |              | Chapter 28b gains figure 28b.4: industrial electricity before VAT from 2015 to 2025, for the EU-27's mid-sized and energy-intensive      |
+|                                |              | bands, Sweden, Finland and the United States, with China's 2024 average and 2025 provincial range. An energy-intensive European plant    |
+|                                |              | paid 23% more than the American average from 2015 to 2020 and 64% more in 2025, and 52% more than China's 2024 average. The text's       |
+|                                |              | Eurostat figures are now labelled as before VAT, which is what they are; the all-taxes EU figure is 0.2206 euros per kWh, not 0.1837.    |
+|                                |              | New figure: fig-industrial-price.svg.                                                                                                    |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| 24 December 2026               | 11a          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Data centres: the range of estimates, and one answer each"}    |
+|                                |              | Chapter 11a takes in Hannah Ritchie's Our World in Data review of July 2026. The IEA's 2030 forecast becomes 945 TWh, 465 of it for AI,  |
+|                                |              | and AI-focused centres took 155 TWh in 2025, 0.5% of world electricity. A new paragraph sets the IEA's 485 TWh for 2025 beside the       |
+|                                |              | Energy Institute's 790, 60% higher, with cryptocurrency mining between half and two-thirds of the gap, so the world share is a range     |
+|                                |              | from 1.5 to 2.5%. The per-answer section gains Epoch AI's 0.3 Wh for a typical query and 40 Wh for a very long one, and the IEA's 1.1 Wh |
+|                                |              | for an agent request and 50 Wh for one that reasons, which meets Witt's term-paper estimate. A kilowatt-hour a day is twenty of the      |
+|                                |              | heaviest requests.                                                                                                                       |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| 24 December 2026               | 28b          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Chapter 28b, and electricity per person in China and the EU"}  |
+|                                |              | New draft chapter 28b, The argument Europe is having, and the one it needs. It argues that the fight over nuclear against wind assumes   |
+|                                |              | flat demand, which Europe has had since 2008: Ember puts EU demand at 2 972 TWh then and 2 775 TWh in 2025. It then sets out how China   |
+|                                |              | builds every source at once, with 315 GW of solar and 119 GW of wind in 2025, capacity payments for coal, Document 136's mechanism price |
+|                                |              | for new wind and solar, and 370 GW of State Grid ultra-high-voltage links. It corrects a common story: China's cost of capital is not    |
+|                                |              | lower than Europe's, but its revenues are surer. Figure 28b.2 shows China passing the EU in electricity per person in 2023; by 2025 it   |
+|                                |              | is 20.4 kWh/d against 16.9.                                                                                                              |
+|                                |              | New figure: fig-percapita-cn-eu.svg.                                                                                                     |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| 27 November 2026               | 28a, 11a     | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Finnish electric boilers against the tax on their power"}      |
+|                                |              | Chapter 28a's sentence that Finland's district-heating electric boilers run while Sweden's stand idle becomes figure 28a.3b. Finnish     |
+|                                |              | Energy's annual tables give the boilers' electricity as 60 GWh in 2022 and 2 806 GWh in 2025, 9.3% of district heat delivered, and its   |
+|                                |              | 2025 unit list has 34 boilers of 1.4 GW, 1.3 GW of them started from 2022 to 2025. The Swedish fleet, about 1.24 GW, is about the same   |
+|                                |              | size rather than larger, and the Swedish energy tax is 36.0 öre a kWh from 1 January 2026, not 43.9. The tax comparison follows Ilkka    |
+|                                |              | Hannula. Chapter 11a clarifies that Britain's 2.5% is the low end of its range.                                                          |
+|                                |              | New figure: fig-fi-eboilers.svg.                                                                                                         |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| 23 November 2026               | 11a          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Data centres from the world down to Virginia"}                 |
+|                                |              | Chapter 11a gains figure 11a.1b: data centres as a share of the world's energy, 0.25% in 2024 and 0.57% by 2030, and of the electricity  |
+|                                |              | of the world, the EU, Britain, the United States, Sweden, Ireland and Virginia, where EPRI puts them at 26% in 2023 and 29 to 46% by     |
+|                                |              | 2030. Two new paragraphs say that the load arrives in clusters, and that a data centre takes eighteen months to build where a            |
+|                                |              | transmission line takes four to eight years.                                                                                             |
+|                                |              | New figure: fig-dc-world-share.svg.                                                                                                      |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| 14 November 2026               | 25           | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="What a cold degree costs in each Swedish bidding zone"}        |
+|                                |              | Chapter 25 gains figure 25.9b, which fits each of Sweden's four bidding zones against its own towns' temperature and divides by its own  |
+|                                |              | population. A degree colder costs 88 W a person in SE1, 63 in SE2, 35 in SE3 and 52 in SE4. Load is ENTSO-E's, temperature ERA5 through  |
+|                                |              | Open-Meteo, population Statistics Sweden's; the four zones sum to 433 MW a degree against the national fit's 450. A review then put the  |
+|                                |              | figure on one scale and corrected its alt text.                                                                                          |
+|                                |              | New figure: fig-se-zone-thermosensitivity.svg.                                                                                           |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| 6 November 2026                | 11a, 25      | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Poland's fee for a place in the queue, and printing in orbit"} |
+|                                |              | Chapter 11a adds Poland's answer to a connection queue that cannot choose: since 30 April 2026 an applicant pays an advance of 60 zloty  |
+|                                |              | a kW, and PSE's data-centre queue fell from 150 to 200 GW to about 11 GW. Chapter 25 adds Orbital Matter, which printed a half-metre     |
+|                                |              | resin beam in orbit; the resin is launched too, so the saving is in folding, not in mass. Chapter 25's new prose loses its 88 dashes,    |
+|                                |              | rewritten by hand.                                                                                                                       |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| 27 October 2026                | Build, 20    | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Accessibility, the ePub, and the bus that is slow"}            |
+|                                |              | A check of the built book against WCAG 2.2 AA fixed four faults, all from the toolchain: 402 of 402 images now have alt text, duplicate  |
+|                                |              | anchors are gone from eight chapters, caption contrast rises from 4.39:1 to 5.05:1, and long URLs in notes now wrap. The ePub gets a     |
+|                                |              | link in place of each of the seven Our World in Data embeds. Chapter 20's train, bus and car comparison is corrected after review: the   |
+|                                |              | electric coach's 2.0 kWh per 100 seat-kilometres comes from a range claim whose duty cycle is not published.                             |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| 15 October 2026                | 20, M        | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Three electric vehicles, and a price that grades nothing"}     |
+|                                |              | Chapter 20 sets a high-speed train, an electric coach and an electric car side by side in kWh per 100 passenger-kilometres with the      |
+|                                |              | speed beside each. The train is the fast one, not the frugal one, and occupancy moves each mode more than the mode moves the answer.     |
+|                                |              | Chapter M adds Jan Emblemsvåg's October 2026 follow-up: an electricity market prices every kWh alike whatever its reliability, so        |
+|                                |              | dispatchable plant is paid outside the market to stay, with four places where the chapter disagrees with the article.                    |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| 7 October 2026                 | 26, 24       | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Energy Dome finds a buyer, and coal-mine methane"}             |
+|                                |              | Chapter 26 sets Energy Dome, which stores electricity as liquid carbon dioxide at about 70% efficiency and has sold a plant to Google in |
+|                                |              | Ireland for 2028, against Ambri, which sold the same product to a market that pays for power and not for hours, and failed. Chapter 24   |
+|                                |              | adds Ember's estimate that a year of coal-mine methane commits about 26 400 early deaths, on a different basis from figure 24.11b's 24.6 |
+|                                |              | deaths per TWh, and works out that it would add 7 to 10% to coal's figure without changing any ranking.                                  |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
+| 6 October 2026                 | N, 3         | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="The 2012 diesel forecast, moved to where it is tested"}        |
+|                                |              | The 2012 forecast of diesel rationing moves from chapter 3 to chapter N's "Forecasts, and what happened to them", as its third case.     |
+|                                |              | Diesel did become the scarce product and set records in 2026, but through refining and the strait rather than geology, which is why the  |
+|                                |              | chapter now calls it the sharpest of the three. Chapter 3 keeps the market.                                                              |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | 30 September 2026              | 28a          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="What a megawatt of reserve costs, across Europe"}              |
 |                                |              | Chapter 28a gains the European price comparison the section was missing. Over the four weeks from 1 to 28 September 2026 a megawatt of   |
 |                                |              | upward aFRR capacity cost 1.01 euros an hour in Finland and 124 in Poland, a factor of 123 for a product the same European regulation    |
@@ -519,6 +627,7 @@ Each of these says so at the top, and none of them is MacKay's writing.
 |---|---|---|
 | [**11a** *The machines behind the screen*](chapters/chap11a.md) | Data centres, from MacKay's 0.4 kWh/d footnote about servers to a load that outbids industry and housing for a grid connection. | 3 August 2026 |
 | [**28a** *The value of renewable energy as it scales*](chapters/chap-value-of-renewables.md) | What happens to the economic value of renewable electricity as it grows to the scale the balance sheet calls for. | 30 July 2026 |
+| [**28b** *The argument Europe is having, and the one it needs*](chapters/chap-narratives.md) | Draft. Why the fight over nuclear against wind assumes flat demand, and what China's build-everything approach does instead. | 24 December 2026 |
 | [**L** *The world in 2025*](chapters/chapL.md) | MacKay's stock-taking redone for the most recent complete year. | 1 August 2026 |
 | [**M** *Energy return on investment*](chapters/chapM.md) | The question chapter 3 asks and then declines to answer properly. | 2 August 2026 |
 | [**N** *Peak oil, peak gas, peak uranium*](chapters/chapN.md) | Chapter 23's Jevons calculation carried forward to the fuels it now matters for. | 2 August 2026 |
