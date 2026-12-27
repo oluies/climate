@@ -35,7 +35,7 @@ Check that steps fail loudly (`require`) on a missing or reshaped source rather 
 ### Book structure
 
 - A new chapter must be added to `book/_quarto.yml`, to the new-chapters table in `book/index.qmd`, and to the link check in `.github/workflows/linkcheck.yml`.
-- Change-log rows in `book/index.qmd` are a grid table: every row is exactly 188 characters, and a callout title is at most 61 characters.
+- Change-log rows in `book/index.qmd` are a grid table: every row is exactly 188 characters, and a callout title is at most 60 characters, since the callout markup takes 76 of the 136-character column.
 
 ## Known non-issues
 
