@@ -1190,6 +1190,44 @@ def chapter28bPerCapita(): Unit = {
   }
 }
 
+// ---- Chapter 28b: EU demand against a doubling ----
+// Ember's demand (generation plus net imports) through Our World in Data, from
+// 1990. From the last year the step draws three paths to 2050: flat, doubled
+// and tripled, each at the constant growth rate that gets there, and counts
+// how many past years grew at least as fast as the doubling needs.
+@main
+def chapter28bEuDoubling(): Unit = {
+  java.util.Locale.setDefault(java.util.Locale.US)
+  val dir = os.pwd / "data-refresh"
+  val src = fetch("electricity-demand", "owid-electricity-demand.csv")
+  withConn { conn =>
+    val rs = conn.createStatement().executeQuery(
+      s"""SELECT "Year" y, "Electricity demand" twh FROM read_csv_auto('${src.toString.replace("'", "''")}')
+          WHERE "Entity" = 'European Union (27)' ORDER BY y""")
+    val hist = ArrayBuffer.empty[(Int, Double)]
+    while (rs.next()) hist += ((rs.getInt("y"), rs.getDouble("twh")))
+    require(hist.size >= 30 && hist.head._1 <= 1990, s"chapter28bEuDoubling: EU series has ${hist.size} years from ${hist.head._1}")
+    val (y0, d0) = hist.last
+    val target = 2050
+    val out = new StringBuilder; out ++= "series,year,twh\n"
+    for ((y, v) <- hist) out ++= f"history,$y,$v%.1f\n"
+    def rate(mult: Double) = math.pow(mult, 1.0 / (target - y0)) - 1
+    for ((name, mult) <- Seq("flat" -> 1.0, "double" -> 2.0, "triple" -> 3.0); y <- y0 to target)
+      out ++= f"$name,$y,${d0 * math.pow(1 + rate(mult), y - y0)}%.1f\n"
+    os.write.over(dir / "eu-doubling.csv", out.toString)
+    val growth = hist.zip(hist.drop(1)).map { case ((_, a), (y, b)) => y -> (b / a - 1) }.toSeq
+    val need = rate(2.0)
+    val fast = growth.filter(_._2 >= need)
+    val peak = hist.maxBy(_._2)
+    println("wrote data-refresh/eu-doubling.csv")
+    println(f"  EU demand $y0: $d0%.0f TWh; peak ${peak._2}%.0f TWh in ${peak._1}")
+    println(f"  doubling by $target needs ${need * 100}%.2f%% a year; tripling ${rate(3.0) * 100}%.2f%%")
+    println(f"  years since ${hist.head._1 + 1} at or above that: ${fast.size} of ${growth.size} (${fast.map(_._1).mkString(", ")})")
+    println("render:")
+    println("  uv run figures/eu_doubling.py data-refresh/eu-doubling.csv without-hot-air/Images/fig-eu-doubling.svg")
+  }
+}
+
 // ---- Chapter 28b: what China adds each year, by source ----
 // Ember's yearly electricity data carries installed capacity by source. A
 // year's addition here is the change in that capacity from the year before,

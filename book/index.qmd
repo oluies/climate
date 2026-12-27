@@ -24,6 +24,13 @@ edition has and this one does not. It is published with the web edition at
 +--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | Date                           | Chapter      | What changed                                                                                                                             |
 +================================+==============+==========================================================================================================================================+
+| 27 December 2026               | 28b          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Figure 28b.2, EU demand against a doubling"}                   |
+|                                |              | Chapter 28b gains figure 28b.2: EU-27 electricity demand from 1990 to 2025, from Ember, with flat, doubled and tripled paths to 2050. A  |
+|                                |              | doubling by 2050 needs 2.8% growth every year; since 1990 EU demand has grown that fast in four years out of thirty-five, two of them    |
+|                                |              | rebounds from a recession. The list of proposed figures is gone, since all four are now drawn.                                           |
+|                                |              | New figure: fig-eu-doubling.svg.                                                                                                         |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | 24 December 2026               | 28b          | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="Figure 28b.3, what China adds each year"}                      |
 |                                |              | Chapter 28b gains figure 28b.3: China's net additions of generating capacity by source, 2015 to 2025, from Ember. The total was 110 to   |
 |                                |              | 180 GW a year until 2022, then 353, 412 and 533 GW. In 2025 that was 315 GW of solar, 119 of wind, 70 of coal and 22 of gas and other    |
