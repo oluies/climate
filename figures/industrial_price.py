@@ -12,7 +12,7 @@ EU, US, CN, SE, FI, MUTED, TEXT = "#2a78d6", "#8a5cc2", "#eb6834", "#1a7f6b", "#
 
 d = pd.read_csv(sys.argv[1])
 s = {k: g.set_index("year") for k, g in d.groupby("series")}
-eu_id, eu_if, us = s["EU27_2020-IC"].eur_mwh, s["EU27_2020-IF"].eur_mwh, s["US"].eur_mwh
+eu_ic, eu_if, us = s["EU27_2020-IC"].eur_mwh, s["EU27_2020-IF"].eur_mwh, s["US"].eur_mwh
 cn = s["CN"].iloc[0]
 cn_year = int(s["CN"].index[0])
 last = int(max(g.index.max() for g in s.values()))   # for the axis; each line is labelled at its own end
@@ -20,8 +20,8 @@ last = int(max(g.index.max() for g in s.values()))   # for the axis; each line i
 sns.set_theme(style="whitegrid", rc={"grid.color": "#ededea", "axes.edgecolor": "#c9c9c4"})
 fig, ax = plt.subplots(figsize=(8.8, 5.0))
 
-ax.fill_between(eu_id.index, eu_if.values, eu_id.values, color=EU, alpha=0.12, lw=0, zorder=1)
-ax.plot(eu_id.index, eu_id.values, color=EU, lw=2.4, zorder=3)
+ax.fill_between(eu_ic.index, eu_if.values, eu_ic.values, color=EU, alpha=0.12, lw=0, zorder=1)
+ax.plot(eu_ic.index, eu_ic.values, color=EU, lw=2.4, zorder=3)
 ax.plot(eu_if.index, eu_if.values, color=EU, lw=2.4, ls=(0, (4, 2)), zorder=3)
 ax.plot(us.index, us.values, color=US, lw=2.4, zorder=3)
 for key, c in (("SE-IC", SE), ("FI-IC", FI)):
@@ -40,7 +40,7 @@ def end(v, label, c, dy=0.0, bold=True):
     ax.text(last + 0.3, v[y] + dy, f"{label}  {v[y]:.0f}" + ("" if y == last else f" ({y})"), color=c, va="center", fontsize=9,
             fontweight="bold" if bold else "normal")
 
-end(eu_id, "EU-27, mid-sized users", EU)
+end(eu_ic, "EU-27, mid-sized users", EU)
 end(eu_if, "EU-27, energy-intensive", EU, dy=4)
 end(s["SE-IC"].eur_mwh, "Sweden, mid-sized", SE, dy=3, bold=False)
 end(us, "United States", US, dy=-6)

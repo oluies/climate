@@ -1240,8 +1240,8 @@ def chapter28bChinaAdditions(): Unit = {
 // Two bands: IC (500-1 999 MWh a year), a mid-sized plant, and IF (70 000-
 // 149 999 MWh), an energy-intensive one. United States: EIA, Electric Power
 // Annual table 2.4, average industrial retail price, total electric industry.
-// China has no published national series; China Briefing's 2024 figures are
-// drawn as one year. Currencies at the ECB's annual average reference rate.
+// China has no published national series; China Briefing's 2024 average and
+// its May 2025 provincial range are drawn at one point. Currencies at the ECB's annual average reference rate.
 val IND_GEOS = Seq("EU27_2020", "SE", "FI")
 val IND_BANDS = Seq("MWH500-1999" -> "IC", "MWH70000-149999" -> "IF")
 
