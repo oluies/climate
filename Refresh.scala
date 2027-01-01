@@ -1214,25 +1214,39 @@ def chapterLExportOffset(): Unit = {
   withConn { conn =>
     val st = conn.createStatement()
     val ex = scala.collection.mutable.Map.empty[(Int, String), Double]
+    val months = scala.collection.mutable.Map.empty[(Int, String), Int]
     var lastMonth = ""
     val rs = st.executeQuery(
-      s"""SELECT year("Date") y, "Commodity type" t, sum("Capacity (MW)") mw, max("Date")::VARCHAR lastm
+      s"""SELECT year("Date") y, "Commodity type" t, sum("Capacity (MW)") mw, max("Date")::VARCHAR lastm,
+                 count(DISTINCT "Date") n
           FROM read_csv_auto('${f.toString.replace("'", "''")}')
           WHERE "Area" = 'World' GROUP BY 1, 2""")
     while (rs.next()) {
       ex((rs.getInt("y"), rs.getString("t"))) = rs.getDouble("mw") / 1000
+      months((rs.getInt("y"), rs.getString("t"))) = rs.getInt("n")
       if (rs.getString("lastm") > lastMonth) lastMonth = rs.getString("lastm")
     }
-    val rc = st.executeQuery(
-      s"""SELECT "Year" y, "Annual CO₂ emissions" / 1e6 mt FROM read_csv_auto('${co2.toString.replace("'", "''")}')
-          WHERE "Entity" = 'China' AND "Year" >= 2017""")
-    val cn = scala.collection.mutable.Map.empty[Int, Double]
-    while (rc.next()) cn(rc.getInt("y")) = rc.getDouble("mt")
     val types = Seq("Panels", "Cells", "Wafers")
     val first = ex.keys.map(_._1).min
-    val last = cn.keys.max
-    require(first <= 2017 && last >= 2025, s"chapterLExportOffset: exports from $first, China CO2 to $last")
+    require(first == 2017, s"chapterLExportOffset: Ember's export series now starts in $first, not 2017; recheck the text")
+    val rc = st.executeQuery(
+      s"""SELECT "Year" y, "Annual CO₂ emissions" / 1e6 mt FROM read_csv_auto('${co2.toString.replace("'", "''")}')
+          WHERE "Entity" = 'China' AND "Year" >= $first""")
+    val cn = scala.collection.mutable.Map.empty[Int, Double]
+    while (rc.next()) cn(rc.getInt("y")) = rc.getDouble("mt")
+    // The last year counted is the last with China's CO2 and a full twelve
+    // months of panel exports; Ember reports cells and wafers from 2022 on,
+    // so those must be complete from then and are left blank before.
+    val last = cn.keys.filter(y => months.getOrElse((y, "Panels"), 0) == 12).max
+    require(last >= 2025, s"chapterLExportOffset: last complete year is $last")
+    for (y <- first to last) {
+      require(months.getOrElse((y, "Panels"), 0) == 12, s"chapterLExportOffset: $y has ${months.getOrElse((y, "Panels"), 0)} months of panels")
+      for (t <- Seq("Cells", "Wafers") if y >= 2022)
+        require(months.getOrElse((y, t), 0) == 12, s"chapterLExportOffset: $y has ${months.getOrElse((y, t), 0)} months of $t")
+      require(cn.contains(y), s"chapterLExportOffset: no China CO2 for $y")
+    }
     def total(y: Int) = types.map(t => ex.getOrElse((y, t), 0.0)).sum
+    def cell(y: Int, t: String) = ex.get((y, t)).map(v => f"$v%.1f").getOrElse("")
     val out = new StringBuilder
     out ++= "year,panels_gw,cells_gw,wafers_gw,stock_gw," + EXPORT_CASES.map(c => s"avoided_${c._1}_mt").mkString(",") + ",china_co2_mt\n"
     var cum = Map.empty[String, Double].withDefaultValue(0.0)
@@ -1240,7 +1254,7 @@ def chapterLExportOffset(): Unit = {
       val stock = (first until y).map(total).sum + total(y) / 2
       val av = EXPORT_CASES.map { case (n, (h, k)) => n -> stock * h * k / 1000 }   // GW x h x kg/kWh = kt -> Mt
       av.foreach { case (n, v) => cum += n -> (cum(n) + v) }
-      out ++= f"$y,${ex.getOrElse((y, "Panels"), 0.0)}%.1f,${ex.getOrElse((y, "Cells"), 0.0)}%.1f,${ex.getOrElse((y, "Wafers"), 0.0)}%.1f,$stock%.1f," +
+      out ++= s"$y,${cell(y, "Panels")},${cell(y, "Cells")},${cell(y, "Wafers")}," + f"$stock%.1f," +
         av.map(v => f"${v._2}%.0f").mkString(",") + f",${cn(y)}%.0f\n"
     }
     os.write.over(dir / "cn-export-offset.csv", out.toString)
