@@ -11,7 +11,7 @@ new in their entirety. The table below is the authoritative list of them.
 
 ## Latest changes
 
-Last updated **27 December 2026**. The complete history is in the
+Last updated **1 January 2027**. The complete history is in the
 [repository](https://github.com/oluies/climate/commits/main).
 
 :::: {.content-visible when-format="epub,pdf"}
@@ -24,6 +24,14 @@ edition has and this one does not. It is published with the web edition at
 +--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | Date                           | Chapter      | What changed                                                                                                                             |
 +================================+==============+==========================================================================================================================================+
+| 1 January 2027                 | L            | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="What China's solar exports save, against its own CO2"}         |
+|                                |              | Chapter L gains a section and figure L.5a on whether China's exports offset its own emissions. From 2017 to 2025 China exported 1 668 GW |
+|                                |              | of solar, panels, cells and wafers, from Ember's data. At CREA's 2025 ratios the exported fleet saved about 1.2 Gt of CO2 abroad in      |
+|                                |              | 2025, 9% of China's 12.4 Gt, with a range of 6 to 11%; summed over 2017 to 2025 it is 3.4%. Lifetime figures, such as CREA's 6.8 Gt for  |
+|                                |              | 2025's exports, set twenty years of savings against one year of emissions. Wind and nuclear exports add little.                          |
+|                                |              | New figure: fig-cn-export-offset.svg.                                                                                                    |
+|                                |              | :::                                                                                                                                      |
++--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | 27 December 2026               | 28a, L       | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="The glut, and China's 2027 capacity controls"}                 |
 |                                |              | Chapter 28a gains a caution on its cost figures: module prices fell from about 28 to 30 US cents a watt in January 2022 to below 10 from |
 |                                |              | May 2024, below the cost of making them, and solar and battery funds lost 51% and 36% of their price from January 2022 to December 2026  |
