@@ -1271,27 +1271,26 @@ def chapterLExportOffset(): Unit = {
   }
 }
 
-// ---- Chapter 28b: what Europe's fact-checkers debunk about clean energy ----
+// ---- Chapter 28b: what Europe's fact-checkers check about clean energy ----
 // The ClimateSense knowledge graph (climatesense-project.eu) gathers
 // fact-checks from many organisations and tags each with the CARDS taxonomy of
 // contrarian claims; 4_x is "climate solutions won't work" and 4_4 "clean
 // energy won't work". The public QLever endpoint rate-limits, so each answer
-// is cached and the queries are paced. Fact-checks from European organisations
-// are grouped into themes by keyword, first match wins, grid and price first so
-// that a claim about wind and the grid counts as a grid claim.
+// is cached and the queries are paced. AFP is kept only for its European
+// desks: its international English, Brazilian and Latin American desks check
+// claims from everywhere. The theme of each fact-check is assigned by hand in
+// data-refresh/climatesense-themes-reviewed.csv, keyed by URL, because the
+// claims are in ten languages and a keyword list misfiled them; a fact-check
+// the file does not cover stops the step, so a refresh cannot add unreviewed
+// rows to the figure. Rows marked "duplicate" are translations of another.
 val SPARQL = "https://data.climatesense-project.eu/sparql"
 val CS_ORG = "http://data.climatesense-project.eu/organization/"
 val EU_CHECKERS = Seq("correctiv", "dpa-fact-checking", "full-fact", "tf1-les-verificateurs", "20-minutes-fake-off",
   "faktograf-hr", "tjekdet", "verificat", "afp-faktencheck", "faktisk-no", "maldita-es", "science-feedback",
   "afp-fact-check")
-val CLAIM_THEMES = Seq(
-  "Electric vehicles" -> "electric car|electric vehic|e-auto|elbil|\\bevs?\\b|tesl|voiture|coche|carro|vehic",
-  "Grid, backup and price" -> "grid|blackout|unreliab|reliab|price|expensive|cost|strompreis|taxpayer|coal plants|backup|data cent|netz",
-  "Wind turbines" -> "wind|éolien|eolien|rotor|blade|vindkraft|whale|fledermäus|\\bbats?\\b|birds",
-  "Electric vehicles" -> "elektr|batter|charg|ladesäule|scooter|lithium|hybrid",
-  "Solar" -> "solar|sonnen|photovolta|panel|panneau",
-  "Nuclear" -> "atom|nuclear|nucléaire|kernkraft",
-  "Hydrogen and biofuels" -> "hydrogen|wasserstoff|biocombust|biofuel|biokraft")
+val AFP_NON_EUROPE = Set("factcheck.afp.com", "checamos.afp.com", "factual.afp.com")
+val FACTCHECK_THEMES = Seq("Electric vehicles", "Wind turbines' side effects", "Reliability, backup and price",
+  "Solar's side effects", "Hydrogen and biofuels", "Nuclear", "Other")
 
 def sparqlCsv(query: String, cache: os.Path): String =
   if (os.exists(cache)) os.read(cache)
@@ -1306,52 +1305,87 @@ def sparqlCsv(query: String, cache: os.Path): String =
     os.makeDir.all(cache / os.up); os.write.over(cache, r.text()); r.text()
   }
 
+/** Some dpa texts reach the graph UTF-8 encoded twice ("WindrÃ¤der"). Each
+  * "Ã" pair is re-read as Windows-1252 bytes decoded as UTF-8; a pair that
+  * does not decode, such as a lost second byte of "ß", is left as it is. */
+def unMojibake(s: String): String =
+  "Ã.".r.replaceAllIn(s, m => scala.util.matching.Regex.quoteReplacement(
+    scala.util.Try {
+      val dec = java.nio.charset.StandardCharsets.UTF_8.newDecoder()
+      dec.decode(java.nio.ByteBuffer.wrap(m.matched.getBytes("windows-1252"))).toString
+    }.getOrElse(m.matched)))
+
 @main
 def chapter28bFactChecks(): Unit = {
   java.util.Locale.setDefault(java.util.Locale.US)
   val dir = os.pwd / "data-refresh"; val cache = dir / "api-cache" / "climatesense"
   val cards = "https://purl.net/climatesense/cards/ns#"
+  def q(s: String) = "\"" + s.replace("\"", "\"\"") + "\""
   // How many fact-checks each "solutions won't work" subcategory holds, all organisations.
-  val sub = for (c <- Seq("4_1", "4_2", "4_3", "4_4", "4_5")) yield {
+  val labels = Seq("4_1" -> "Policies are harmful", "4_2" -> "Policies are ineffective", "4_3" -> "Too hard",
+    "4_4" -> "Clean energy won't work", "4_5" -> "We need energy")
+  val sub = for ((c, l) <- labels) yield {
     val t = sparqlCsv(s"PREFIX schema: <http://schema.org/> SELECT (COUNT(DISTINCT ?r) AS ?n) WHERE { ?r schema:about <$cards$c> }",
       cache / s"count-$c.csv")
-    c -> t.linesIterator.drop(1).next().trim.toInt
+    (c, l, t.linesIterator.drop(1).next().trim.toInt)
   }
+  val c4 = new StringBuilder; c4 ++= "cards,label,factchecks\n"
+  for ((c, l, n) <- sub) c4 ++= s"${c.replace('_', '.')},${q(l)},$n\n"
+  os.write.over(dir / "climatesense-cards4.csv", c4.toString)
+
   val orgs = EU_CHECKERS.map(o => s"<$CS_ORG$o>").mkString(" ")
+  val f = cache / "eu-4_4.csv"
   sparqlCsv(
     s"""PREFIX schema: <http://schema.org/>
         SELECT ?org ?date ?claim ?url WHERE {
           ?r schema:about <${cards}4_4> ; schema:author ?org ; schema:itemReviewed ?c ; schema:url ?url .
           ?c schema:text ?claim . OPTIONAL { ?r schema:datePublished ?date }
-          VALUES ?org { $orgs } }""", cache / "eu-4_4.csv")
+          VALUES ?org { $orgs } }""", f)
+  val reviewed = withConn { conn =>
+    val rs = conn.createStatement().executeQuery(
+      s"SELECT url, theme FROM read_csv('${(dir / "climatesense-themes-reviewed.csv").toString}', header = true, all_varchar = true)")
+    val m = scala.collection.mutable.Map.empty[String, String]
+    while (rs.next()) m(rs.getString("url")) = rs.getString("theme")
+    m.toMap
+  }
+  for (t <- reviewed.values.toSet -- FACTCHECK_THEMES - "duplicate")
+    sys.error(s"chapter28bFactChecks: unknown theme '$t' in climatesense-themes-reviewed.csv")
   withConn { conn =>
-    val f = cache / "eu-4_4.csv"
     val rs = conn.createStatement().executeQuery(
       s"""SELECT org, date::VARCHAR d, claim, url FROM read_csv('${f.toString.replace("'", "''")}', header = true,
            all_varchar = true, quote = '"', escape = '"')""")
     val seen = scala.collection.mutable.LinkedHashMap.empty[(String, String), (String, String, String)]
+    var nonEurope = 0
     while (rs.next()) {
       val org = rs.getString("org").stripPrefix(CS_ORG)
-      val claim = Option(rs.getString("claim")).getOrElse("").replaceAll("\\s+", " ").trim
-      // One review can carry the same claim twice (a merge, or two languages of one text).
-      val key = (org, claim.take(80).toLowerCase)
-      if (claim.nonEmpty && !seen.contains(key)) seen(key) = (Option(rs.getString("d")).getOrElse("").take(10), claim, rs.getString("url"))
+      val url = rs.getString("url")
+      val claim = unMojibake(Option(rs.getString("claim")).getOrElse("")).replaceAll("\\s+", " ").trim
+      if (AFP_NON_EUROPE(java.net.URI.create(url).getHost)) nonEurope += 1
+      // One review can carry identical wording twice (a merge in the graph);
+      // translations are separate rows, merged by the reviewed file instead.
+      else {
+        val key = (org, claim.take(80).toLowerCase)
+        if (claim.nonEmpty && !seen.contains(key)) seen(key) = (Option(rs.getString("d")).getOrElse("").take(10), claim, url)
+      }
     }
-    require(seen.size >= 50, s"chapter28bFactChecks: only ${seen.size} European fact-checks; has the graph changed?")
-    def theme(c: String) = CLAIM_THEMES.find { case (_, p) => p.r.findFirstIn(c.toLowerCase).isDefined }.map(_._1).getOrElse("Other")
+    val missing = seen.values.map(_._3).filterNot(reviewed.contains)
+    require(missing.isEmpty, s"chapter28bFactChecks: ${missing.size} fact-checks have no reviewed theme; add them to " +
+      s"data-refresh/climatesense-themes-reviewed.csv:\n  " + missing.mkString("\n  "))
+    val kept = seen.toSeq.filter(x => reviewed(x._2._3) != "duplicate")
     val out = new StringBuilder; out ++= "organisation,date,theme,claim,url\n"
-    def q(s: String) = "\"" + s.replace("\"", "\"\"") + "\""
-    for (((org, _), (d, c, u)) <- seen.toSeq.sortBy(x => x._2._1).reverse) out ++= s"$org,$d,${q(theme(c))},${q(c)},$u\n"
+    for (((org, _), (d, c, u)) <- kept.sortBy(_._2._1).reverse) out ++= s"$org,$d,${q(reviewed(u))},${q(c)},$u\n"
     os.write.over(dir / "climatesense-eu-clean-energy.csv", out.toString)
-    val counts = seen.values.groupMapReduce(v => theme(v._2))(_ => 1)(_ + _)
+    val counts = kept.groupMapReduce(x => reviewed(x._2._3))(_ => 1)(_ + _)
     val cs = new StringBuilder; cs ++= "theme,n\n"
-    for (t <- (CLAIM_THEMES.map(_._1) :+ "Other").distinct) cs ++= s"${q(t)},${counts.getOrElse(t, 0)}\n"
+    for (t <- FACTCHECK_THEMES) cs ++= s"${q(t)},${counts.getOrElse(t, 0)}\n"
     os.write.over(dir / "climatesense-themes.csv", cs.toString)
-    val dates = seen.values.map(_._1).filter(_.nonEmpty)
-    println(s"wrote data-refresh/climatesense-eu-clean-energy.csv and climatesense-themes.csv")
-    println("  CARDS 4 subcategories, all organisations: " + sub.map { case (c, n) => s"$c $n" }.mkString(", "))
-    println(s"  European fact-checks of 'clean energy won't work': ${seen.size}, ${dates.min} to ${dates.max}")
-    for (t <- (CLAIM_THEMES.map(_._1) :+ "Other").distinct) println(f"    $t%-24s ${counts.getOrElse(t, 0)}%3d")
+    val dates = kept.map(_._2._1).filter(_.nonEmpty)
+    println("wrote data-refresh/climatesense-cards4.csv, climatesense-eu-clean-energy.csv and climatesense-themes.csv")
+    println("  CARDS 4, all organisations: " + sub.map { case (c, _, n) => s"$c $n" }.mkString(", "))
+    println(s"  European fact-checks of 'clean energy won't work': ${kept.size} (${seen.size - kept.size} translations merged, " +
+      s"$nonEurope from AFP's non-European desks left out), ${dates.min} to ${dates.max}, " +
+      s"${kept.map(_._1._1).distinct.size} organisation identifiers")
+    for (t <- FACTCHECK_THEMES) println(f"    $t%-30s ${counts.getOrElse(t, 0)}%3d")
     println("render:")
     println("  uv run figures/climatesense_themes.py data-refresh/climatesense-themes.csv without-hot-air/Images/fig-climatesense-themes.svg")
   }

@@ -3,13 +3,13 @@
 # requires-python = ">=3.12"
 # dependencies = ["matplotlib", "pandas", "seaborn"]
 # ///
-"""What European fact-checkers have debunked under "clean energy won't work", by theme.
+"""What European fact-checkers have checked under "clean energy won't work", by theme.
 Input: data-refresh/climatesense-themes.csv from `mill Refresh.scala chapter28bFactChecks`.
 Usage: python climatesense_themes.py <csv> <out.svg>"""
 import sys, pandas as pd, seaborn as sns, matplotlib.pyplot as plt
 
 BAR, SYSTEM, MUTED, TEXT = "#8a8a85", "#2a78d6", "#8a8a85", "#161d1b"
-SYSTEM_THEME = "Grid, backup and price"
+SYSTEM_THEME = "Reliability, backup and price"
 
 d = pd.read_csv(sys.argv[1])
 d = d[d.n > 0].sort_values("n")
@@ -27,11 +27,11 @@ ax.set_xlabel("fact-checks, 2019 to 2026", fontsize=10)
 ax.grid(axis="y", visible=False)
 ax.tick_params(axis="y", length=0, labelsize=9.5)
 for sp in ("top", "right", "left"): ax.spines[sp].set_visible(False)
-fig.suptitle("What Europe's fact-checkers debunk about clean energy", x=0.02, ha="left", fontsize=12.5,
+fig.suptitle("What Europe's fact-checkers check about clean energy", x=0.02, ha="left", fontsize=12.5,
              fontweight="bold", y=1.02)
 fig.text(0.02, -0.04,
-         f"{total} distinct claims tagged \"clean energy won't work\" (CARDS 4.4) and checked by thirteen European fact-checking\n"
-         "organisations, grouped by keyword. Data: ClimateSense knowledge graph. The classification is automatic and a few claims are misfiled.",
+         f"{total} fact-checks of claims tagged \"clean energy won't work\" (CARDS 4.4) by twelve European fact-checking organisations,\n"
+         "themes assigned by hand. Data: ClimateSense knowledge graph. Whether a claim was found false is not part of the selection.",
          fontsize=8.5, color=MUTED, ha="left", va="top")
 fig.savefig(sys.argv[2], format="svg", bbox_inches="tight", metadata={"Date": None})
 print("wrote", sys.argv[2])

@@ -24,12 +24,12 @@ edition has and this one does not. It is published with the web edition at
 +--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
 | Date                           | Chapter      | What changed                                                                                                                             |
 +================================+==============+==========================================================================================================================================+
-| 2 January 2027                 | 28b, L       | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="What Europe's fact-checkers debunk about clean energy"}        |
-|                                |              | Chapter 28b gains a section and figure 28b.5 from the ClimateSense knowledge graph. Thirteen European fact-checkers checked 129 distinct |
-|                                |              | claims that clean energy won't work between 2019 and 2026: 52 about electric cars, 47 about wind turbines, 12 about solar, and only 10   |
-|                                |              | about the grid, backup or price, the questions the chapter argues decide the matter. Chapter L's export section now says that before     |
-|                                |              | 2022 one customs code covered cells and modules together, so only the wafers are certainly new in 2022, and footnotes its 437 against    |
-|                                |              | 315 GW comparison.                                                                                                                       |
+| 2 January 2027                 | 28b, L       | ::: {.callout-note collapse="true" appearance="minimal" icon=false title="What Europe's fact-checkers check about clean energy"}         |
+|                                |              | Chapter 28b gains a section and figure 28b.5 from the ClimateSense knowledge graph. Twelve European fact-checking organisations          |
+|                                |              | published 101 fact-checks of claims that clean energy won't work between 2019 and 2026, with themes assigned by hand: 35 about electric  |
+|                                |              | cars, 34 about wind turbines' side effects, 9 about solar, and 15 about reliability, backup and price, the questions the chapter argues  |
+|                                |              | decide the matter. Chapter L's export section now says that before 2022 one customs code covered cells and modules together, so only the |
+|                                |              | wafers are certainly new in 2022, and footnotes its 437 against 315 GW comparison.                                                       |
 |                                |              | New figure: fig-climatesense-themes.svg.                                                                                                 |
 |                                |              | :::                                                                                                                                      |
 +--------------------------------+--------------+------------------------------------------------------------------------------------------------------------------------------------------+
