@@ -1271,6 +1271,92 @@ def chapterLExportOffset(): Unit = {
   }
 }
 
+// ---- Chapter 28b: what Europe's fact-checkers debunk about clean energy ----
+// The ClimateSense knowledge graph (climatesense-project.eu) gathers
+// fact-checks from many organisations and tags each with the CARDS taxonomy of
+// contrarian claims; 4_x is "climate solutions won't work" and 4_4 "clean
+// energy won't work". The public QLever endpoint rate-limits, so each answer
+// is cached and the queries are paced. Fact-checks from European organisations
+// are grouped into themes by keyword, first match wins, grid and price first so
+// that a claim about wind and the grid counts as a grid claim.
+val SPARQL = "https://data.climatesense-project.eu/sparql"
+val CS_ORG = "http://data.climatesense-project.eu/organization/"
+val EU_CHECKERS = Seq("correctiv", "dpa-fact-checking", "full-fact", "tf1-les-verificateurs", "20-minutes-fake-off",
+  "faktograf-hr", "tjekdet", "verificat", "afp-faktencheck", "faktisk-no", "maldita-es", "science-feedback",
+  "afp-fact-check")
+val CLAIM_THEMES = Seq(
+  "Electric vehicles" -> "electric car|electric vehic|e-auto|elbil|\\bevs?\\b|tesl|voiture|coche|carro|vehic",
+  "Grid, backup and price" -> "grid|blackout|unreliab|reliab|price|expensive|cost|strompreis|taxpayer|coal plants|backup|data cent|netz",
+  "Wind turbines" -> "wind|éolien|eolien|rotor|blade|vindkraft|whale|fledermäus|\\bbats?\\b|birds",
+  "Electric vehicles" -> "elektr|batter|charg|ladesäule|scooter|lithium|hybrid",
+  "Solar" -> "solar|sonnen|photovolta|panel|panneau",
+  "Nuclear" -> "atom|nuclear|nucléaire|kernkraft",
+  "Hydrogen and biofuels" -> "hydrogen|wasserstoff|biocombust|biofuel|biokraft")
+
+def sparqlCsv(query: String, cache: os.Path): String =
+  if (os.exists(cache)) os.read(cache)
+  else {
+    Thread.sleep(8000)   // the endpoint answers 429 to quick successive queries
+    val r = requests.get(SPARQL, params = Map("query" -> query), headers = Map("Accept" -> "text/csv"),
+      readTimeout = 120000, connectTimeout = 30000, check = false)
+    // QLever reports a timeout as JSON with an "exception" field, and the
+    // rate limit as an HTML page; neither may be cached as an answer.
+    require(r.statusCode == 200 && !r.text().contains("\"exception\"") && !r.text().startsWith("<"),
+      s"ClimateSense query failed (${r.statusCode}): ${r.text().take(200)}")
+    os.makeDir.all(cache / os.up); os.write.over(cache, r.text()); r.text()
+  }
+
+@main
+def chapter28bFactChecks(): Unit = {
+  java.util.Locale.setDefault(java.util.Locale.US)
+  val dir = os.pwd / "data-refresh"; val cache = dir / "api-cache" / "climatesense"
+  val cards = "https://purl.net/climatesense/cards/ns#"
+  // How many fact-checks each "solutions won't work" subcategory holds, all organisations.
+  val sub = for (c <- Seq("4_1", "4_2", "4_3", "4_4", "4_5")) yield {
+    val t = sparqlCsv(s"PREFIX schema: <http://schema.org/> SELECT (COUNT(DISTINCT ?r) AS ?n) WHERE { ?r schema:about <$cards$c> }",
+      cache / s"count-$c.csv")
+    c -> t.linesIterator.drop(1).next().trim.toInt
+  }
+  val orgs = EU_CHECKERS.map(o => s"<$CS_ORG$o>").mkString(" ")
+  sparqlCsv(
+    s"""PREFIX schema: <http://schema.org/>
+        SELECT ?org ?date ?claim ?url WHERE {
+          ?r schema:about <${cards}4_4> ; schema:author ?org ; schema:itemReviewed ?c ; schema:url ?url .
+          ?c schema:text ?claim . OPTIONAL { ?r schema:datePublished ?date }
+          VALUES ?org { $orgs } }""", cache / "eu-4_4.csv")
+  withConn { conn =>
+    val f = cache / "eu-4_4.csv"
+    val rs = conn.createStatement().executeQuery(
+      s"""SELECT org, date::VARCHAR d, claim, url FROM read_csv('${f.toString.replace("'", "''")}', header = true,
+           all_varchar = true, quote = '"', escape = '"')""")
+    val seen = scala.collection.mutable.LinkedHashMap.empty[(String, String), (String, String, String)]
+    while (rs.next()) {
+      val org = rs.getString("org").stripPrefix(CS_ORG)
+      val claim = Option(rs.getString("claim")).getOrElse("").replaceAll("\\s+", " ").trim
+      // One review can carry the same claim twice (a merge, or two languages of one text).
+      val key = (org, claim.take(80).toLowerCase)
+      if (claim.nonEmpty && !seen.contains(key)) seen(key) = (Option(rs.getString("d")).getOrElse("").take(10), claim, rs.getString("url"))
+    }
+    require(seen.size >= 50, s"chapter28bFactChecks: only ${seen.size} European fact-checks; has the graph changed?")
+    def theme(c: String) = CLAIM_THEMES.find { case (_, p) => p.r.findFirstIn(c.toLowerCase).isDefined }.map(_._1).getOrElse("Other")
+    val out = new StringBuilder; out ++= "organisation,date,theme,claim,url\n"
+    def q(s: String) = "\"" + s.replace("\"", "\"\"") + "\""
+    for (((org, _), (d, c, u)) <- seen.toSeq.sortBy(x => x._2._1).reverse) out ++= s"$org,$d,${q(theme(c))},${q(c)},$u\n"
+    os.write.over(dir / "climatesense-eu-clean-energy.csv", out.toString)
+    val counts = seen.values.groupMapReduce(v => theme(v._2))(_ => 1)(_ + _)
+    val cs = new StringBuilder; cs ++= "theme,n\n"
+    for (t <- (CLAIM_THEMES.map(_._1) :+ "Other").distinct) cs ++= s"${q(t)},${counts.getOrElse(t, 0)}\n"
+    os.write.over(dir / "climatesense-themes.csv", cs.toString)
+    val dates = seen.values.map(_._1).filter(_.nonEmpty)
+    println(s"wrote data-refresh/climatesense-eu-clean-energy.csv and climatesense-themes.csv")
+    println("  CARDS 4 subcategories, all organisations: " + sub.map { case (c, n) => s"$c $n" }.mkString(", "))
+    println(s"  European fact-checks of 'clean energy won't work': ${seen.size}, ${dates.min} to ${dates.max}")
+    for (t <- (CLAIM_THEMES.map(_._1) :+ "Other").distinct) println(f"    $t%-24s ${counts.getOrElse(t, 0)}%3d")
+    println("render:")
+    println("  uv run figures/climatesense_themes.py data-refresh/climatesense-themes.csv without-hot-air/Images/fig-climatesense-themes.svg")
+  }
+}
+
 // ---- Chapter 28b: EU demand against a doubling ----
 // Ember's demand (generation plus net imports) through Our World in Data, from
 // 1990. From the last year the step draws three paths to 2050: flat, doubled
